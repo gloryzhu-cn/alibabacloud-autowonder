@@ -1,0 +1,23 @@
+{
+  "autowonder": {
+    "backendProxy": false,
+    "managedVite": true,
+    "previewPreparation": {
+      "appRoot": ".",
+      "dataMode": "MOCK",
+      "preparationId": 80,
+      "schemaVersion": 1,
+      "verifiedAt": "2026-12-15T11:16:09.986Z"
+    },
+    "previewSupported": true
+  },
+  "demo": {
+    "start": [
+      "npm",
+      "--prefix",
+      "autowonder-design-preview",
+      "run",
+      "dev:autowonder"
+    ]
+  }
+}
