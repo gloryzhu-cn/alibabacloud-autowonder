@@ -132,7 +132,7 @@ function selfCheckHarness(dir: string, base: string): Plugin {
   };
 }
 
-export default defineConfig(async ({ mode }) => {
+export default defineConfig(async ({ mode, command }) => {
   const base = process.env.VITE_BASE || '/';
   const selfCheckDir = process.env.AW_SELFCHECK_DIR;
 
@@ -150,19 +150,29 @@ export default defineConfig(async ({ mode }) => {
     }
   }
 
+  // 工单 73941：路由改用派生的工单列表页（归属 Tab 顺序调整），源仓库保持只读
+  const alias: { find: string; replacement: string }[] = [
+    {
+      find: '@/features/workitem/WorkitemListPage',
+      replacement: join(previewRoot, 'src/derived/WorkitemListPage.tsx'),
+    },
+  ];
+  if (command === 'build') {
+    // 静态发布修复：构建产物中所有实时订阅（通知等）指向空实现，不向 /ws 发起
+    // WebSocket 连接；必须放在通用 '@' 别名之前才能精确生效，serve（托管预览）不受影响。
+    alias.push({
+      find: '@/shared/realtime/useRealtime',
+      replacement: join(previewRoot, 'src/mock/useRealtime.ts'),
+    });
+  }
+  alias.push({ find: '@', replacement: frontendSrc });
+
   return {
     plugins,
     base,
     publicDir: join(frontendRoot, 'public'),
     resolve: {
-      // 工单 73941：路由改用派生的工单列表页（归属 Tab 顺序调整），源仓库保持只读
-      alias: [
-        {
-          find: '@/features/workitem/WorkitemListPage',
-          replacement: join(previewRoot, 'src/derived/WorkitemListPage.tsx'),
-        },
-        { find: '@', replacement: frontendSrc },
-      ],
+      alias,
       dedupe: DEDUPE,
     },
     optimizeDeps: {
