@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="autowonder-preview-ready" content="#aw-workbench-queue" />
+    <title>AutoWonder 设计预览</title>
+    <script type="application/json" id="autowonder-preview-journey">
+      [
+        {
+          "name": "工作台",
+          "path": "/workbench",
+          "ready": "#aw-workbench-queue"
+        },
+        {
+          "name": "工单看板",
+          "path": "/workitems",
+          "ready": "[data-testid=\"workitem-card-9001\"]"
+        },
+        {
+          "name": "工单详情",
+          "path": "/workitems/9001",
+          "ready": "[data-testid=\"workitem-head-card\"]",
+          "click": "[data-testid=\"workitem-card-9001\"]"
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
