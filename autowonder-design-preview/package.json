@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:autowonder": "vite --mode autowonder"
+    "dev:autowonder": "vite --mode autowonder",
+    "dev:mock": "vite --mode mock",
+    "build": "vite build",
+    "test:mock:published": "node scripts/test-mock-published.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^5.3.0",

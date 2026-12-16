@@ -45,4 +45,11 @@ localStorage.setItem(
   }),
 );
 
-void import('./bootstrap');
+// 托管预览由平台桥接接管请求；独立 dev:mock / 静态构建自行安装浏览器 Mock。
+const dataModeSignal = (globalThis as Record<symbol, unknown>)[Symbol.for('autowonder:preview-data-mode')];
+const hosted = dataModeSignal !== undefined || import.meta.env.MODE === 'autowonder';
+const boot = hosted
+  ? Promise.resolve()
+  : import('./mock/install').then(({ installBrowserMock }) => installBrowserMock());
+
+boot.then(() => import('./bootstrap'));

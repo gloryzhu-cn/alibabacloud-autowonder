@@ -155,7 +155,14 @@ export default defineConfig(async ({ mode }) => {
     base,
     publicDir: join(frontendRoot, 'public'),
     resolve: {
-      alias: { '@': frontendSrc },
+      // 工单 73941：路由改用派生的工单列表页（归属 Tab 顺序调整），源仓库保持只读
+      alias: [
+        {
+          find: '@/features/workitem/WorkitemListPage',
+          replacement: join(previewRoot, 'src/derived/WorkitemListPage.tsx'),
+        },
+        { find: '@', replacement: frontendSrc },
+      ],
       dedupe: DEDUPE,
     },
     optimizeDeps: {

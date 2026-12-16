@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { createAppRoutes } from '@/app/router';
+import { FontSketchPage } from './FontSketchPage';
 import { BrandBootstrap } from '@/app/BrandBootstrap';
 import { ContentErrorBoundary } from '@/shared/components/ContentErrorBoundary';
 import { LocaleProvider, useLocale } from '@/shared/i18n/LocaleProvider';
@@ -13,7 +14,10 @@ import { refreshTenantScopedQueries } from '@/features/workitem/queryCache';
 const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
 
 /** The original router is created without a basename, so the preview mounts the same route tree under its own base. */
-const router = createBrowserRouter(createAppRoutes(), { basename });
+const router = createBrowserRouter(
+  [{ path: '/design/font-sketch', element: <FontSketchPage /> }, ...createAppRoutes()],
+  { basename },
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
